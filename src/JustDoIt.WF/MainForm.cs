@@ -1,0 +1,203 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Windows.Forms;
+
+namespace JustDoIt.WF
+{
+	public partial class MainForm : Form
+	{
+		private string currentFilePath = null;
+		private ToDoTask rootTask;
+
+		public MainForm()
+		{
+			InitializeComponent();
+		}
+
+		private void MainForm_Load(object sender, EventArgs e)
+		{
+			UserPreferences up = Settings.Load();
+			if (up != null)
+			{
+				Location = new System.Drawing.Point(up.PositionX, up.PositionY);
+				Size = new System.Drawing.Size(up.SizeX, up.SizeY);
+				taskTree.Size = new System.Drawing.Size(up.TreeSizeX, 0);
+				if (File.Exists(up.DoToListToOpenPath))
+				{
+					
+				}
+			}
+			if (rootTask == null)
+			{
+				CreateNewToDoList();
+			}
+		}
+		private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+		{
+			UserPreferences up = new UserPreferences()
+			{
+				PositionX = Location.X,
+				PositionY = Location.Y,
+				SizeX = Size.Width,
+				SizeY = Size.Height,
+				TreeSizeX = taskTree.Size.Width,
+			};
+			Settings.Save(up);
+		}
+		private void newToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			CreateNewToDoList();
+		}
+		private void openToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			OpenFileDialog openDialog = new OpenFileDialog();
+
+			openDialog.InitialDirectory = "c:\\";
+			if (currentFilePath != null)
+			{
+				openDialog.InitialDirectory = Path.GetDirectoryName(currentFilePath);
+			}
+			openDialog.Filter = "XML files (*.xml)|*.xml|All files (*.*)|*.*";
+			openDialog.FilterIndex = 1;
+
+			if (openDialog.ShowDialog() == DialogResult.OK)
+			{
+				LoadToDoListFromFile(openDialog.FileName);
+			}
+		}
+		private void saveToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			SaveFileDialog saveDialog = new SaveFileDialog();
+
+			saveDialog.InitialDirectory = "c:\\";
+			if (currentFilePath != null)
+			{
+				saveDialog.InitialDirectory = Path.GetDirectoryName(currentFilePath);
+			}
+			saveDialog.Filter = "XML files (*.xml)|*.xml|All files (*.*)|*.*";
+			saveDialog.FilterIndex = 1;
+			saveDialog.FileName = "ToDo.xml";
+
+			if (saveDialog.ShowDialog() == DialogResult.OK)
+			{
+				SaveToDoListToFile(saveDialog.FileName);
+			}
+		}
+		private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+		{
+			Close();
+		}
+		private void taskTree_KeyUp(object sender, KeyEventArgs e)
+		{
+			switch (e.KeyCode)
+			{
+				// Add new subtask
+				case Keys.Insert:
+					AddTaskToSelected("new task");
+					break;
+				// Delete selected task
+				case Keys.Delete:
+					DeleteSelectedTask();
+					break;
+				// Rename selected task
+				case Keys.F2:
+					taskTree.SelectedNode.BeginEdit();
+					break;
+				default:
+					break;
+			}
+		}
+		private void taskTree_AfterLabelEdit(object sender, NodeLabelEditEventArgs e)
+		{
+			if (e.Label != "")
+			{
+				((ToDoTask)e.Node.Tag).Name = e.Label;
+			}
+			else
+			{
+				e.CancelEdit = true;
+			}
+		}
+
+		private void CreateNewToDoList()
+		{
+			rootTask = new ToDoTask("root");
+			rootTask.AddSubTask(new ToDoTask("work1"));
+			rootTask.AddSubTask(new ToDoTask("work2"));
+
+			CreateTaskTree();
+		}
+		private void LoadToDoListFromFile(string fileName)
+		{
+			
+		}
+		private void SaveToDoListToFile(string fileName)
+		{
+
+		}
+		private void CreateTaskTree()
+		{
+			ToDoTask[] tasksOnDepth = new ToDoTask[100];
+			TreeNode[] nodesOnDepth = new TreeNode[100];
+
+			taskTree.Nodes.Clear();
+			rootTask.CreateMap((task,depth) =>
+			{
+				tasksOnDepth[depth] = task;
+
+				TreeNode newNode = null;
+				if (depth == 0)
+				{
+					newNode = taskTree.Nodes.Add(task.Name);
+				}
+				else
+				{
+					newNode = nodesOnDepth[depth-1].Nodes.Add(task.Name);
+				}
+				newNode.Tag = task;
+				nodesOnDepth[depth] = newNode;
+			}, 0);
+		}
+		private bool YesNoDialog(string text)
+		{
+			return MessageBox.Show(
+				text,
+				Text,
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Question,
+				MessageBoxDefaultButton.Button2
+			) == System.Windows.Forms.DialogResult.Yes;
+		}
+		private void AddTaskToSelected(string taskName)
+		{
+			TreeNode nodeToAddIn = taskTree.SelectedNode;
+			ToDoTask parentTask = (ToDoTask)nodeToAddIn.Tag;
+			ToDoTask newTask = new ToDoTask(taskName);
+			TreeNode newNode = nodeToAddIn.Nodes.Insert(0, taskName);
+			newNode.Tag = newTask;
+
+			parentTask.AddSubTask(newTask);
+
+			taskTree.SelectedNode = newNode;
+			newNode.BeginEdit();
+		}
+		private void DeleteSelectedTask()
+		{
+			TreeNode nodeToRemove = taskTree.SelectedNode;
+			ToDoTask taskToRemove = (ToDoTask)nodeToRemove.Tag;
+
+			if (taskToRemove == rootTask)
+			{
+				return;
+			}
+
+			ToDoTask parentTask = (ToDoTask)nodeToRemove.Parent.Tag;
+			if (YesNoDialog(string.Format("Remove task \"{0}\"?", nodeToRemove.Text)))
+			{
+				parentTask.RemoveSubTask(taskToRemove);
+				nodeToRemove.Remove();
+			}
+		}
+	}
+}

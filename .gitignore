@@ -1,0 +1,6 @@
+# ignore this
+bin/
+obj/
+*.user
+*.suo
+*.cachefile
