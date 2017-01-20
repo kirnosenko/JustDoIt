@@ -37,9 +37,9 @@
 			this.saveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.taskTree = new System.Windows.Forms.TreeView();
+			this.taskImages = new System.Windows.Forms.ImageList(this.components);
 			this.taskText = new System.Windows.Forms.TextBox();
 			this.splitter1 = new System.Windows.Forms.Splitter();
-			this.taskImages = new System.Windows.Forms.ImageList(this.components);
 			this.menuStrip1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -108,7 +108,14 @@
 			this.taskTree.AfterCollapse += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterCollapse);
 			this.taskTree.AfterExpand += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterExpand);
 			this.taskTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterSelect);
-			this.taskTree.KeyUp += new System.Windows.Forms.KeyEventHandler(this.taskTree_KeyUp);
+			this.taskTree.KeyDown += new System.Windows.Forms.KeyEventHandler(this.taskTree_KeyDown);
+			// 
+			// taskImages
+			// 
+			this.taskImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("taskImages.ImageStream")));
+			this.taskImages.TransparentColor = System.Drawing.Color.Transparent;
+			this.taskImages.Images.SetKeyName(0, "undone.png");
+			this.taskImages.Images.SetKeyName(1, "done.png");
 			// 
 			// taskText
 			// 
@@ -129,13 +136,6 @@
 			this.splitter1.Size = new System.Drawing.Size(801, 4);
 			this.splitter1.TabIndex = 3;
 			this.splitter1.TabStop = false;
-			// 
-			// taskImages
-			// 
-			this.taskImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("taskImages.ImageStream")));
-			this.taskImages.TransparentColor = System.Drawing.Color.Transparent;
-			this.taskImages.Images.SetKeyName(0, "undone.png");
-			this.taskImages.Images.SetKeyName(1, "done.png");
 			// 
 			// MainForm
 			// 

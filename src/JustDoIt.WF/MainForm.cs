@@ -94,25 +94,33 @@ namespace JustDoIt.WF
 		{
 			Close();
 		}
-		private void taskTree_KeyUp(object sender, KeyEventArgs e)
+		private void taskTree_KeyDown(object sender, KeyEventArgs e)
 		{
 			switch (e.KeyCode)
 			{
 				// Add new subtask
 				case Keys.Insert:
 					AddTaskToSelected("new task");
+					e.Handled = true;
+					e.SuppressKeyPress = true;
 					break;
 				// Delete selected task
 				case Keys.Delete:
 					DeleteSelectedTask();
+					e.Handled = true;
+					e.SuppressKeyPress = true;
 					break;
 				// Mark task as done
 				case Keys.Enter:
 					InvertSelectedTask();
+					e.Handled = true;
+					e.SuppressKeyPress = true;
 					break;
 				// Rename selected task
 				case Keys.F2:
 					taskTree.SelectedNode.BeginEdit();
+					e.Handled = true;
+					e.SuppressKeyPress = true;
 					break;
 				default:
 					break;
