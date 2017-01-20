@@ -28,6 +28,8 @@
 		/// </summary>
 		private void InitializeComponent()
 		{
+			this.components = new System.ComponentModel.Container();
+			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
 			this.menuStrip1 = new System.Windows.Forms.MenuStrip();
 			this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.newToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -37,6 +39,7 @@
 			this.taskTree = new System.Windows.Forms.TreeView();
 			this.taskText = new System.Windows.Forms.TextBox();
 			this.splitter1 = new System.Windows.Forms.Splitter();
+			this.taskImages = new System.Windows.Forms.ImageList(this.components);
 			this.menuStrip1.SuspendLayout();
 			this.SuspendLayout();
 			// 
@@ -93,9 +96,12 @@
 			// 
 			this.taskTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
 			this.taskTree.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.taskTree.ImageIndex = 0;
+			this.taskTree.ImageList = this.taskImages;
 			this.taskTree.LabelEdit = true;
 			this.taskTree.Location = new System.Drawing.Point(0, 24);
 			this.taskTree.Name = "taskTree";
+			this.taskTree.SelectedImageIndex = 0;
 			this.taskTree.Size = new System.Drawing.Size(801, 502);
 			this.taskTree.TabIndex = 1;
 			this.taskTree.AfterLabelEdit += new System.Windows.Forms.NodeLabelEditEventHandler(this.taskTree_AfterLabelEdit);
@@ -123,6 +129,13 @@
 			this.splitter1.Size = new System.Drawing.Size(801, 4);
 			this.splitter1.TabIndex = 3;
 			this.splitter1.TabStop = false;
+			// 
+			// taskImages
+			// 
+			this.taskImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("taskImages.ImageStream")));
+			this.taskImages.TransparentColor = System.Drawing.Color.Transparent;
+			this.taskImages.Images.SetKeyName(0, "undone.png");
+			this.taskImages.Images.SetKeyName(1, "done.png");
 			// 
 			// MainForm
 			// 
@@ -157,6 +170,7 @@
 		private System.Windows.Forms.ToolStripMenuItem newToolStripMenuItem;
 		private System.Windows.Forms.TextBox taskText;
 		private System.Windows.Forms.Splitter splitter1;
+		private System.Windows.Forms.ImageList taskImages;
 	}
 }
 

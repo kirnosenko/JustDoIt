@@ -6,12 +6,15 @@ namespace JustDoIt
 {
     public class ToDoTask
     {
+		private bool done;
 		private LinkedList<ToDoTask> innerTasks;
 
 		public ToDoTask(string name)
 		{
 			this.Name = name;
 			this.Text = "";
+			this.Expanded = false;
+			this.done = false;
 			this.innerTasks = new LinkedList<ToDoTask>();
 		}
 		public void AddSubTask(ToDoTask task)
@@ -37,6 +40,10 @@ namespace JustDoIt
 			writer.WriteAttributeString("text", Text);
 			writer.WriteAttributeString("expanded", Expanded ? "1" : "0");
 			writer.WriteAttributeString("tasks", innerTasks.Count.ToString());
+			if (innerTasks.Count == 0)
+			{
+				writer.WriteAttributeString("done", done ? "1" : "0");
+			}
 
 			foreach (var t in innerTasks)
 			{
@@ -52,6 +59,10 @@ namespace JustDoIt
 			Text = reader.GetAttribute("text");
 			Expanded = reader.GetAttribute("expanded") == "1";
 			int tasks = Convert.ToInt32(reader.GetAttribute("tasks"));
+			if (tasks == 0)
+			{
+				done = reader.GetAttribute("done") == "1";
+			}
 
 			for (int i = 0; i < tasks; i++)
 			{
@@ -72,6 +83,34 @@ namespace JustDoIt
 		public bool Expanded
 		{
 			get; set;
+		}
+		public bool Done
+		{
+			get
+			{
+				if (!HasSubTasks)
+				{
+					return done;
+				}
+				else
+				{
+					foreach (var t in innerTasks)
+					{
+						if (!t.Done)
+						{
+							return false;
+						}
+					}
+					return true;
+				}
+			}
+			set
+			{
+				if (!HasSubTasks)
+				{
+					done = value;
+				}
+			}
 		}
 		public bool HasSubTasks
 		{

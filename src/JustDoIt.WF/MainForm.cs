@@ -106,6 +106,10 @@ namespace JustDoIt.WF
 				case Keys.Delete:
 					DeleteSelectedTask();
 					break;
+				// Mark task as done
+				case Keys.Enter:
+					InvertSelectedTask();
+					break;
 				// Rename selected task
 				case Keys.F2:
 					taskTree.SelectedNode.BeginEdit();
@@ -184,6 +188,7 @@ namespace JustDoIt.WF
 					newNode = nodesOnDepth[depth-1].Nodes.Add(task.Name);
 				}
 				newNode.Tag = task;
+				UpdateNodeIcon(newNode);
 				nodesOnDepth[depth] = newNode;
 			}, 0);
 
@@ -242,6 +247,27 @@ namespace JustDoIt.WF
 			{
 				parentTask.RemoveSubTask(taskToRemove);
 				nodeToRemove.Remove();
+			}
+		}
+		private void InvertSelectedTask()
+		{
+			TreeNode node = taskTree.SelectedNode;
+			ToDoTask task = (ToDoTask)node.Tag;
+			
+			task.Done = !task.Done;
+
+			UpdateNodeIcon(node);
+		}
+		private void UpdateNodeIcon(TreeNode node)
+		{
+			ToDoTask task = (ToDoTask)node.Tag;
+
+			node.ImageIndex = task.Done ? 1 : 0;
+			node.SelectedImageIndex = node.ImageIndex;
+
+			if (node.Parent != null)
+			{
+				UpdateNodeIcon(node.Parent);
 			}
 		}
 	}
