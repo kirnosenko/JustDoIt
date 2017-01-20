@@ -114,6 +114,14 @@ namespace JustDoIt.WF
 					break;
 			}
 		}
+		private void taskTree_AfterCollapse(object sender, TreeViewEventArgs e)
+		{
+			((ToDoTask)e.Node.Tag).Expanded = e.Node.IsExpanded;
+		}
+		private void taskTree_AfterExpand(object sender, TreeViewEventArgs e)
+		{
+			((ToDoTask)e.Node.Tag).Expanded = e.Node.IsExpanded;
+		}
 		private void taskTree_AfterLabelEdit(object sender, NodeLabelEditEventArgs e)
 		{
 			if (e.Label != "")
@@ -148,6 +156,8 @@ namespace JustDoIt.WF
 
 		private void CreateNewToDoList()
 		{
+			currentFilePath = null;
+
 			rootTask = new ToDoTask("all tasks");
 			rootTask.AddSubTask(new ToDoTask("task 1"));
 			rootTask.AddSubTask(new ToDoTask("task 2"));
@@ -176,6 +186,22 @@ namespace JustDoIt.WF
 				newNode.Tag = task;
 				nodesOnDepth[depth] = newNode;
 			}, 0);
+
+			foreach (TreeNode node in taskTree.Nodes)
+			{
+				ExpandNode(node);
+			}
+		}
+		private void ExpandNode(TreeNode node)
+		{
+			if ((node.Tag as ToDoTask).Expanded)
+			{
+				node.Expand();
+			}
+			foreach (TreeNode n in node.Nodes)
+			{
+				ExpandNode(n);
+			}
 		}
 		private bool YesNoDialog(string text)
 		{

@@ -99,6 +99,8 @@
 			this.taskTree.Size = new System.Drawing.Size(801, 502);
 			this.taskTree.TabIndex = 1;
 			this.taskTree.AfterLabelEdit += new System.Windows.Forms.NodeLabelEditEventHandler(this.taskTree_AfterLabelEdit);
+			this.taskTree.AfterCollapse += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterCollapse);
+			this.taskTree.AfterExpand += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterExpand);
 			this.taskTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterSelect);
 			this.taskTree.KeyUp += new System.Windows.Forms.KeyEventHandler(this.taskTree_KeyUp);
 			// 

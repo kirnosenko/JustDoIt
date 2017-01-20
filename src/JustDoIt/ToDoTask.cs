@@ -35,6 +35,7 @@ namespace JustDoIt
 			writer.WriteStartElement("task");
 			writer.WriteAttributeString("name", Name);
 			writer.WriteAttributeString("text", Text);
+			writer.WriteAttributeString("expanded", Expanded ? "1" : "0");
 			writer.WriteAttributeString("tasks", innerTasks.Count.ToString());
 
 			foreach (var t in innerTasks)
@@ -49,6 +50,7 @@ namespace JustDoIt
 			reader.ReadToFollowing("task");
 			Name = reader.GetAttribute("name");
 			Text = reader.GetAttribute("text");
+			Expanded = reader.GetAttribute("expanded") == "1";
 			int tasks = Convert.ToInt32(reader.GetAttribute("tasks"));
 
 			for (int i = 0; i < tasks; i++)
@@ -64,6 +66,10 @@ namespace JustDoIt
 			get; set;
 		}
 		public string Text
+		{
+			get; set;
+		}
+		public bool Expanded
 		{
 			get; set;
 		}
