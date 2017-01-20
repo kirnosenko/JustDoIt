@@ -35,7 +35,7 @@
 			this.saveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.taskTree = new System.Windows.Forms.TreeView();
-			this.taskPanel = new System.Windows.Forms.Panel();
+			this.taskText = new System.Windows.Forms.TextBox();
 			this.splitter1 = new System.Windows.Forms.Splitter();
 			this.menuStrip1.SuspendLayout();
 			this.SuspendLayout();
@@ -92,28 +92,33 @@
 			// taskTree
 			// 
 			this.taskTree.BorderStyle = System.Windows.Forms.BorderStyle.None;
-			this.taskTree.Dock = System.Windows.Forms.DockStyle.Left;
+			this.taskTree.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.taskTree.LabelEdit = true;
 			this.taskTree.Location = new System.Drawing.Point(0, 24);
 			this.taskTree.Name = "taskTree";
-			this.taskTree.Size = new System.Drawing.Size(325, 502);
+			this.taskTree.Size = new System.Drawing.Size(801, 502);
 			this.taskTree.TabIndex = 1;
 			this.taskTree.AfterLabelEdit += new System.Windows.Forms.NodeLabelEditEventHandler(this.taskTree_AfterLabelEdit);
+			this.taskTree.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.taskTree_AfterSelect);
 			this.taskTree.KeyUp += new System.Windows.Forms.KeyEventHandler(this.taskTree_KeyUp);
 			// 
-			// taskPanel
+			// taskText
 			// 
-			this.taskPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.taskPanel.Location = new System.Drawing.Point(325, 24);
-			this.taskPanel.Name = "taskPanel";
-			this.taskPanel.Size = new System.Drawing.Size(476, 502);
-			this.taskPanel.TabIndex = 2;
+			this.taskText.BorderStyle = System.Windows.Forms.BorderStyle.None;
+			this.taskText.Dock = System.Windows.Forms.DockStyle.Bottom;
+			this.taskText.Location = new System.Drawing.Point(0, 386);
+			this.taskText.Multiline = true;
+			this.taskText.Name = "taskText";
+			this.taskText.Size = new System.Drawing.Size(801, 140);
+			this.taskText.TabIndex = 2;
+			this.taskText.Leave += new System.EventHandler(this.taskText_Leave);
 			// 
 			// splitter1
 			// 
-			this.splitter1.Location = new System.Drawing.Point(325, 24);
+			this.splitter1.Dock = System.Windows.Forms.DockStyle.Bottom;
+			this.splitter1.Location = new System.Drawing.Point(0, 382);
 			this.splitter1.Name = "splitter1";
-			this.splitter1.Size = new System.Drawing.Size(4, 502);
+			this.splitter1.Size = new System.Drawing.Size(801, 4);
 			this.splitter1.TabIndex = 3;
 			this.splitter1.TabStop = false;
 			// 
@@ -123,7 +128,7 @@
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.ClientSize = new System.Drawing.Size(801, 526);
 			this.Controls.Add(this.splitter1);
-			this.Controls.Add(this.taskPanel);
+			this.Controls.Add(this.taskText);
 			this.Controls.Add(this.taskTree);
 			this.Controls.Add(this.menuStrip1);
 			this.MainMenuStrip = this.menuStrip1;
@@ -147,9 +152,9 @@
 		private System.Windows.Forms.ToolStripMenuItem saveToolStripMenuItem;
 		private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
 		private System.Windows.Forms.TreeView taskTree;
-		private System.Windows.Forms.Panel taskPanel;
-		private System.Windows.Forms.Splitter splitter1;
 		private System.Windows.Forms.ToolStripMenuItem newToolStripMenuItem;
+		private System.Windows.Forms.TextBox taskText;
+		private System.Windows.Forms.Splitter splitter1;
 	}
 }
 

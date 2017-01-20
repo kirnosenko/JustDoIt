@@ -29,17 +29,17 @@ namespace JustDoIt
 			get { return _SizeY; }
 			set { _SizeY = value; }
 		}
-		internal int _TreeSizeX;
-		public int TreeSizeX
+		internal int _TextSizeY;
+		public int TextSizeY
 		{
-			get { return _TreeSizeX; }
-			set { _TreeSizeX = value; }
+			get { return _TextSizeY; }
+			set { _TextSizeY = value; }
 		}
-		internal string _DoToListToOpenPath;
-		public string DoToListToOpenPath
+		internal string _ToDoListToOpenPath;
+		public string ToDoListToOpenPath
 		{
-			get { return _DoToListToOpenPath; }
-			set { _DoToListToOpenPath = value; }
+			get { return _ToDoListToOpenPath; }
+			set { _ToDoListToOpenPath = value; }
 		}
 	}
 }

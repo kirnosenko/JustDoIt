@@ -22,10 +22,10 @@ namespace JustDoIt.WF
 			{
 				Location = new System.Drawing.Point(up.PositionX, up.PositionY);
 				Size = new System.Drawing.Size(up.SizeX, up.SizeY);
-				taskTree.Size = new System.Drawing.Size(up.TreeSizeX, 0);
-				if (File.Exists(up.DoToListToOpenPath))
+				taskText.Size = new System.Drawing.Size(0, up.TextSizeY);
+				if (File.Exists(up.ToDoListToOpenPath))
 				{
-					
+					LoadFile(up.ToDoListToOpenPath);
 				}
 			}
 			if (rootTask == null)
@@ -41,9 +41,15 @@ namespace JustDoIt.WF
 				PositionY = Location.Y,
 				SizeX = Size.Width,
 				SizeY = Size.Height,
-				TreeSizeX = taskTree.Size.Width,
+				TextSizeY = taskText.Size.Height,
+				ToDoListToOpenPath = currentFilePath
 			};
 			Settings.Save(up);
+
+			if (currentFilePath != null)
+			{
+				SaveFile(currentFilePath);
+			}
 		}
 		private void newToolStripMenuItem_Click(object sender, EventArgs e)
 		{
@@ -63,7 +69,7 @@ namespace JustDoIt.WF
 
 			if (openDialog.ShowDialog() == DialogResult.OK)
 			{
-				LoadToDoListFromFile(openDialog.FileName);
+				LoadFile(openDialog.FileName);
 			}
 		}
 		private void saveToolStripMenuItem_Click(object sender, EventArgs e)
@@ -81,7 +87,7 @@ namespace JustDoIt.WF
 
 			if (saveDialog.ShowDialog() == DialogResult.OK)
 			{
-				SaveToDoListToFile(saveDialog.FileName);
+				SaveFile(saveDialog.FileName);
 			}
 		}
 		private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -119,22 +125,34 @@ namespace JustDoIt.WF
 				e.CancelEdit = true;
 			}
 		}
+		private void taskTree_AfterSelect(object sender, TreeViewEventArgs e)
+		{
+			taskText.Text = (e.Node.Tag as ToDoTask).Text;
+		}
+		private void taskText_Leave(object sender, EventArgs e)
+		{
+			(taskTree.SelectedNode.Tag as ToDoTask).Text = taskText.Text;
+		}
+
+		private void SaveFile(string fileName)
+		{
+			ToDoFile.Save(rootTask, currentFilePath);
+			currentFilePath = fileName;
+		}
+		private void LoadFile(string fileName)
+		{
+			rootTask = ToDoFile.Load(fileName);
+			currentFilePath = fileName;
+			CreateTaskTree();
+		}
 
 		private void CreateNewToDoList()
 		{
-			rootTask = new ToDoTask("root");
-			rootTask.AddSubTask(new ToDoTask("work1"));
-			rootTask.AddSubTask(new ToDoTask("work2"));
+			rootTask = new ToDoTask("all tasks");
+			rootTask.AddSubTask(new ToDoTask("task 1"));
+			rootTask.AddSubTask(new ToDoTask("task 2"));
 
 			CreateTaskTree();
-		}
-		private void LoadToDoListFromFile(string fileName)
-		{
-			
-		}
-		private void SaveToDoListToFile(string fileName)
-		{
-
 		}
 		private void CreateTaskTree()
 		{
@@ -193,7 +211,8 @@ namespace JustDoIt.WF
 			}
 
 			ToDoTask parentTask = (ToDoTask)nodeToRemove.Parent.Tag;
-			if (YesNoDialog(string.Format("Remove task \"{0}\"?", nodeToRemove.Text)))
+			string message = string.Format("Remove task \"{0}\"{1}?", taskToRemove.Name, taskToRemove.HasSubTasks ? " and all its subtasks" : "");
+			if (YesNoDialog(message))
 			{
 				parentTask.RemoveSubTask(taskToRemove);
 				nodeToRemove.Remove();

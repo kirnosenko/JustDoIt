@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Xml;
 
 namespace JustDoIt
 {
@@ -10,6 +11,7 @@ namespace JustDoIt
 		public ToDoTask(string name)
 		{
 			this.Name = name;
+			this.Text = "";
 			this.innerTasks = new LinkedList<ToDoTask>();
 		}
 		public void AddSubTask(ToDoTask task)
@@ -28,10 +30,68 @@ namespace JustDoIt
 				t.CreateMap(mapper, depth + 1);
 			}
 		}
+		public void Serialize(XmlWriter writer)
+		{
+			writer.WriteStartElement("task");
+			writer.WriteAttributeString("name", Name);
+			writer.WriteAttributeString("text", Text);
+			writer.WriteAttributeString("tasks", innerTasks.Count.ToString());
+
+			foreach (var t in innerTasks)
+			{
+				t.Serialize(writer);
+			}
+			
+			writer.WriteEndElement();
+		}
+		public void Deserialize(XmlReader reader)
+		{
+			reader.ReadToFollowing("task");
+			Name = reader.GetAttribute("name");
+			Text = reader.GetAttribute("text");
+			int tasks = Convert.ToInt32(reader.GetAttribute("tasks"));
+
+			for (int i = 0; i < tasks; i++)
+			{
+				ToDoTask innerTask = new ToDoTask("");
+				innerTask.Deserialize(reader);
+				innerTasks.AddLast(innerTask);
+			}
+		}
 
 		public string Name
 		{
 			get; set;
+		}
+		public string Text
+		{
+			get; set;
+		}
+		public bool HasSubTasks
+		{
+			get
+			{
+				return innerTasks.Count > 0;
+			}
+		}
+		public int TotalTaskCount
+		{
+			get
+			{
+				if (innerTasks.Count == 0)
+				{
+					return 1;
+				}
+				else
+				{
+					int counter = 0;
+					foreach (var t in innerTasks)
+					{
+						counter += t.TotalTaskCount;
+					}
+					return counter;
+				}
+			}
 		}
     }
 }
