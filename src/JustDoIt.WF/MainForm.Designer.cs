@@ -146,6 +146,7 @@
 			this.Controls.Add(this.taskText);
 			this.Controls.Add(this.taskTree);
 			this.Controls.Add(this.menuStrip1);
+			this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
 			this.MainMenuStrip = this.menuStrip1;
 			this.MinimumSize = new System.Drawing.Size(200, 200);
 			this.Name = "MainForm";

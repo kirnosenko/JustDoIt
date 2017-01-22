@@ -20,6 +20,8 @@ namespace JustDoIt
 		}
 		public static ToDoTask Load(string fileName)
 		{
+			Backup(fileName);
+
 			ToDoTask rootTask = new ToDoTask("");
 
 			using (FileStream file = new FileStream(fileName, FileMode.Open))
@@ -27,7 +29,17 @@ namespace JustDoIt
 			{
 				rootTask.Deserialize(reader);
 			}
+
 			return rootTask;
+		}
+		public static void Backup(string fileName)
+		{
+			string backupFileName = fileName + string.Format("_{0:0000}{1:00}{2:00}",  DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
+
+			if (!File.Exists(backupFileName))
+			{
+				File.Copy(fileName, backupFileName);
+			}
 		}
 	}
 }

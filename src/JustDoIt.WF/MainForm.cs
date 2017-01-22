@@ -7,11 +7,16 @@ namespace JustDoIt.WF
 {
 	public partial class MainForm : Form
 	{
-		private string currentFilePath = null;
+		private const string AppName = "JustDoIt";
+
+		private string currentFilePath;
 		private ToDoTask rootTask;
 
 		public MainForm()
 		{
+			currentFilePath = null;
+			rootTask = null;
+
 			InitializeComponent();
 		}
 
@@ -156,25 +161,29 @@ namespace JustDoIt.WF
 
 		private void SaveFile(string fileName)
 		{
-			ToDoFile.Save(rootTask, currentFilePath);
+			ToDoFile.Save(rootTask, fileName);
+
 			currentFilePath = fileName;
+			Text = AppName + " --- " + currentFilePath;
 		}
 		private void LoadFile(string fileName)
 		{
 			rootTask = ToDoFile.Load(fileName);
-			currentFilePath = fileName;
 			CreateTaskTree();
+
+			currentFilePath = fileName;
+			Text = AppName + " --- " + currentFilePath;
 		}
 
 		private void CreateNewToDoList()
 		{
-			currentFilePath = null;
-
 			rootTask = new ToDoTask("all tasks");
 			rootTask.AddSubTask(new ToDoTask("task 1"));
 			rootTask.AddSubTask(new ToDoTask("task 2"));
-
 			CreateTaskTree();
+
+			currentFilePath = null;
+			Text = AppName;
 		}
 		private void CreateTaskTree()
 		{
