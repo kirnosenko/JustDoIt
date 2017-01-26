@@ -141,9 +141,11 @@ namespace JustDoIt.WF
 		}
 		private void taskTree_AfterLabelEdit(object sender, NodeLabelEditEventArgs e)
 		{
-			if (e.Label != "")
+			string name = e.Label ?? e.Node.Text;
+
+			if (name != null && name != "")
 			{
-				((ToDoTask)e.Node.Tag).Name = e.Label;
+				((ToDoTask)e.Node.Tag).Name = name;
 			}
 			else
 			{
