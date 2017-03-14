@@ -281,7 +281,21 @@ namespace JustDoIt.WF
 		{
 			ToDoTask task = (ToDoTask)node.Tag;
 
-			node.ImageIndex = task.Done ? 1 : 0;
+			int taskTotal = task.TotalTaskCount;
+			int taskDone = task.DoneTaskCount;
+
+			if (taskDone == taskTotal)
+			{
+				node.ImageIndex = 2;
+			}
+			else if (taskDone > 0)
+			{
+				node.ImageIndex = 1;
+			}
+			else
+			{
+				node.ImageIndex = 0;
+			}
 			node.SelectedImageIndex = node.ImageIndex;
 
 			if (node.Parent != null)

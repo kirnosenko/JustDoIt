@@ -115,7 +115,8 @@
 			this.taskImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("taskImages.ImageStream")));
 			this.taskImages.TransparentColor = System.Drawing.Color.Transparent;
 			this.taskImages.Images.SetKeyName(0, "undone.png");
-			this.taskImages.Images.SetKeyName(1, "done.png");
+			this.taskImages.Images.SetKeyName(1, "inprocess.png");
+			this.taskImages.Images.SetKeyName(2, "done.png");
 			// 
 			// taskText
 			// 

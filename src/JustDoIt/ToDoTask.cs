@@ -138,5 +138,24 @@ namespace JustDoIt
 				}
 			}
 		}
+		public int DoneTaskCount
+		{
+			get
+			{
+				if (innerTasks.Count == 0)
+				{
+					return done ? 1 : 0;
+				}
+				else
+				{
+					int counter = 0;
+					foreach (var t in innerTasks)
+					{
+						counter += t.DoneTaskCount;
+					}
+					return counter;
+				}
+			}
+		}
     }
 }
